@@ -1,0 +1,5 @@
+# VendorSaathi no longer uses local PostgreSQL for application data.
+# The configured Supabase PostgreSQL database is the only application database.
+# This file is intentionally minimal to prevent accidental local DB startup.
+name: vendorsaathi
+services: {}

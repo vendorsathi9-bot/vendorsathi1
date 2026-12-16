@@ -1,0 +1,11 @@
+BEGIN;
+DROP TABLE cash_handovers;
+DROP TABLE delivery_assignments;
+DROP TABLE agent_earnings;
+DROP TABLE payout_batches;
+DROP TABLE delivery_events;
+ALTER TABLE delivery_agents DROP COLUMN latest_location_recorded_at;
+ALTER TABLE delivery_requests DROP COLUMN failure_reason,DROP COLUMN failed_at,DROP COLUMN delivered_at,DROP COLUMN picked_up_at;
+ALTER TABLE delivery_requests DROP CONSTRAINT delivery_requests_status_check;
+ALTER TABLE delivery_requests ADD CONSTRAINT delivery_requests_status_check CHECK (status IN ('open','assigned','expired','escalated'));
+COMMIT;

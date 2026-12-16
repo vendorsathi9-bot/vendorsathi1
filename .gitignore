@@ -1,0 +1,39 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+keystore.properties
+android/app/*.jks
+android/key.properties
+
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+.dart_tool/
+.packages
+.pub-cache/
+coverage/
+bin/
+obj/
+*.log
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Local database artifacts
+*.dump
+*.sql.gz
+
+# Generated demo credentials (see backend/internal/seed)
+demo_credentials.local
+
+# Local backups and credentials
+local_backups/
+
