@@ -22,6 +22,7 @@ class ExploreScreen extends ConsumerStatefulWidget {
 class _ExploreScreenState extends ConsumerState<ExploreScreen>
     with TickerProviderStateMixin {
   late final TabController _tabController;
+  final _focusNode = FocusNode();
   final _searchController = TextEditingController();
   String _selectedFulfilment = 'delivery';
 
@@ -43,6 +44,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
   void dispose() {
     _tabController.dispose();
     _searchController.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
@@ -61,22 +63,43 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
           ),
           child: TextField(
             controller: _searchController,
+            focusNode: _focusNode,
             textInputAction: TextInputAction.search,
+            onSubmitted: (_) => _onSearch(),
             decoration: InputDecoration(
               hintText: l10n.exploreSearchHint,
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const Icon(Icons.search, color: CustomerColors.muted),
               suffixIcon: _searchController.text.isEmpty
                   ? null
                   : IconButton(
-                      tooltip: l10n.profileCancel,
                       onPressed: () {
                         _searchController.clear();
-                        _onSearch();
+                        setState(() {});
                       },
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(Icons.close, color: CustomerColors.error),
                     ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadius.input),
+                borderSide: BorderSide(color: CustomerColors.outline),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadius.input),
+                borderSide: BorderSide(color: CustomerColors.outline),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadius.input),
+                borderSide: BorderSide(
+                  color: CustomerColors.primaryDeep,
+                  width: 1.5,
+                ),
+              ),
+              fillColor: CustomerColors.white,
+              filled: true,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.x4,
+                vertical: AppSpacing.x3,
+              ),
             ),
-            onSubmitted: (_) => _onSearch(),
           ),
         ),
         Padding(

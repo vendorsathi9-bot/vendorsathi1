@@ -103,7 +103,36 @@ class _CustomerHomeScreenState extends ConsumerState<CustomerHomeScreen> {
               }
             },
           ),
-          const SizedBox(height: AppSpacing.x3),
+          const SizedBox(height: AppSpacing.x2),
+          // Greeting and location header
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.x4,
+              AppSpacing.x2,
+              AppSpacing.x4,
+              AppSpacing.x3,
+            ),
+            child: Row(
+              children: <Widget>[
+                const Text(
+                  'Welcome',
+                  style: TextStyle(
+                    color: CustomerColors.charcoal,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18,
+                  ),
+                ),
+                const Spacer(),
+                if (profile.address != null) ...<Widget>[
+                  Text(
+                    profile.address!.locality,
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: CustomerColors.muted),
+                  ),
+                ],
+              ],
+            ),
+          ),
           _SearchBar(
             hint: l10n.homeSearchPlaceholder,
             onTap: widget.onOpenSearch,

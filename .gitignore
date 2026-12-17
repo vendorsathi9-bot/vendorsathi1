@@ -37,3 +37,6 @@ demo_credentials.local
 # Local backups and credentials
 local_backups/
 
+# Android package kits - excluded from git hub push
+*.apk
+
