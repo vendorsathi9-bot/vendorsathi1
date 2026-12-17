@@ -40,6 +40,31 @@ class _CustomerWeatherScreenState extends ConsumerState<CustomerWeatherScreen> {
         'kn' => kn,
         _ => en,
       };
+
+  /// Safely format a date/time string from the API response.
+  String _formatTime(String? apiValue) {
+    if (apiValue == null || apiValue.isEmpty) return ':00';
+    try {
+      final dt = DateTime.tryParse(apiValue);
+      if (dt == null) return ':00';
+      return '${dt.hour}:00';
+    } catch (_) {
+      return ':00';
+    }
+  }
+
+  /// Safely format a date string (YYYY-MM-DD) from the API response.
+  String _formatDate(String? apiValue) {
+    if (apiValue == null || apiValue.isEmpty) return '';
+    try {
+      final dt = DateTime.tryParse(apiValue);
+      if (dt == null) return '';
+      return '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day}';
+    } catch (_) {
+      return '';
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(_label('Weather', 'मौसम', 'ಹವಾಮಾನ'))),
@@ -144,12 +169,12 @@ class _CustomerWeatherScreenState extends ConsumerState<CustomerWeatherScreen> {
                       for (final point in hourly.take(6))
                         ListTile(
                           title: Text(
-                            '${DateTime.tryParse('${point['at']}')?.toLocal().hour ?? ''}:00 · ${point['temperature_c']} °C',
+                            '${_formatTime(point['at'])} · ${point['temperature_c']} °C',
                           ),
                           subtitle: Text('${point['description']}'),
                           onTap: () => announceLabel(
                             ref,
-                            '${DateTime.tryParse('${point['at']}')?.toLocal().hour ?? ''}:00, '
+                            '${_formatTime(point['at'])} '
                             '${point['temperature_c']} °C, ${point['description']}',
                           ),
                         ),
@@ -160,12 +185,12 @@ class _CustomerWeatherScreenState extends ConsumerState<CustomerWeatherScreen> {
                       for (final point in daily)
                         ListTile(
                           title: Text(
-                            '${DateTime.tryParse('${point['at']}')?.toLocal().toString().split(' ').first ?? ''} · ${point['temperature_c']} °C',
+                            '${_formatDate(point['at'])} · ${point['temperature_c']} °C',
                           ),
                           subtitle: Text('${point['description']}'),
                           onTap: () => announceLabel(
                             ref,
-                            '${DateTime.tryParse('${point['at']}')?.toLocal().toString().split(' ').first ?? ''}, '
+                            '${_formatDate(point['at'])} '
                             '${point['temperature_c']} °C, ${point['description']}',
                           ),
                         ),

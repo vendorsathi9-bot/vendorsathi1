@@ -58,7 +58,10 @@ class SettingsScreen extends ConsumerWidget {
                 for (final option in supportedAppLocales)
                   ChoiceChip(
                     key: Key('settings-language-${option.languageCode}'),
-                    label: Text(_languageName(option, l10n)),
+                    label: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 120),
+                      child: Text(_languageName(option, l10n)),
+                    ),
                     selected: locale.languageCode == option.languageCode,
                     onSelected: (selected) {
                       if (!selected) return;
@@ -424,20 +427,29 @@ class _ProfileCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleMedium,
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 140),
+                  child: Text(
+                    trimmedName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: CustomerColors.charcoal,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
                 if (email.isNotEmpty) ...<Widget>[
                   const SizedBox(height: AppSpacing.x1),
-                  Text(
-                    email,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall
-                        ?.copyWith(color: CustomerColors.muted),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 140),
+                    child: Text(
+                      email,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: CustomerColors.muted),
+                    ),
                   ),
                 ],
               ],
@@ -471,10 +483,20 @@ class _SettingsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       leading: Icon(icon),
-      title: Text(title),
-      subtitle: subtitle == null
-          ? null
-          : Text(subtitle!, maxLines: 2, overflow: TextOverflow.ellipsis),
+      title: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 200),
+        child: Text(title),
+      ),
+      subtitle: subtitle != null
+          ? ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 200),
+              child: Text(
+                subtitle!,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            )
+          : null,
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     );
