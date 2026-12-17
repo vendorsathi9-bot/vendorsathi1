@@ -369,7 +369,8 @@ class _CartItemTile extends ConsumerWidget {
                 children: <Widget>[
                   Text(
                     item.displayLabel,
-                    style: Theme.of(context).textTheme.titleSmall,
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(color: CustomerColors.charcoal, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: AppSpacing.x1),
                   Text(
