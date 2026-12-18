@@ -76,7 +76,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                         _searchController.clear();
                         setState(() {});
                       },
-                      icon: const Icon(Icons.close, color: CustomerColors.error),
+                      icon: const Icon(
+                        Icons.close,
+                        color: CustomerColors.error,
+                      ),
                     ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppRadius.input),
@@ -326,9 +329,11 @@ class _VendorCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
+            // Vendor header: name + status + key actions
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
+                // Icon prefix
                 Container(
                   width: AppSpacing.x12,
                   height: AppSpacing.x12,
@@ -342,6 +347,7 @@ class _VendorCard extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.x3),
+                // Name + owner + status in a compact column
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -349,16 +355,21 @@ class _VendorCard extends ConsumerWidget {
                       Text(
                         vendor.businessName,
                         style: Theme.of(context).textTheme.titleSmall,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
                       ),
                       const SizedBox(height: AppSpacing.x1),
                       Text(
                         vendor.ownerName,
                         style: Theme.of(context).textTheme.bodySmall
                             ?.copyWith(color: CustomerColors.muted),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
                       ),
                     ],
                   ),
                 ),
+                // Status pill on the right
                 AppStatusPill(
                   label: isOpen ? l10n.exploreOpenNow : l10n.exploreClosedNow,
                   tone: isOpen ? AppStatusTone.success : AppStatusTone.neutral,
@@ -366,14 +377,16 @@ class _VendorCard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.x2),
+            // Address + amenities line
             Text(
               vendor.businessAddress,
-              maxLines: 2,
+              maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodySmall
                   ?.copyWith(color: CustomerColors.muted),
             ),
-            const SizedBox(height: AppSpacing.x2),
+            const SizedBox(height: AppSpacing.x1),
+            // Delivery / Pickup / Distance tags
             Wrap(
               spacing: AppSpacing.x1,
               runSpacing: AppSpacing.x1,
@@ -442,11 +455,27 @@ class _VendorProductsScreenState extends ConsumerState<VendorProductsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
+                  // Vendor name and header info
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          widget.vendor!.businessName,
+                          style: Theme.of(context).textTheme.titleSmall,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.x1),
+                  // Address
                   Text(
                     widget.vendor!.businessAddress,
-                    style: Theme.of(context).textTheme.bodySmall,
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: CustomerColors.muted),
                   ),
-                  const SizedBox(height: AppSpacing.x2),
+                  const SizedBox(height: AppSpacing.x1),
+                  // Status + delivery/pickup/distance tags
                   Wrap(
                     spacing: AppSpacing.x1,
                     runSpacing: AppSpacing.x1,
@@ -468,6 +497,12 @@ class _VendorProductsScreenState extends ConsumerState<VendorProductsScreen> {
                         AppStatusPill(
                           label: l10n.explorePickup,
                           icon: Icons.store,
+                        ),
+                      if (widget.vendor!.distanceKm != null)
+                        AppStatusPill(
+                          label:
+                              '${widget.vendor!.distanceKm!.toStringAsFixed(1)} km',
+                          icon: Icons.near_me_outlined,
                         ),
                     ],
                   ),
@@ -531,9 +566,23 @@ class _ProductCard extends ConsumerWidget {
 
   final DiscoveryProduct product;
 
+  // Build a Supabase Storage public URL from the image_key.
+  // Expected key formats: "supplied/product/{name}.webp" or "product_images/{name}.jpg"
+  String? _imageUrlFromKey(String? key) {
+    if (key == null) return null;
+    final base =
+        'https://qvvbtcilchxatrppssoo.storage.supabase.co/storage/v1/object/public/product-images';
+    // Normalise: seed stores "product_images/tomato.jpg", API stores "supplied/product/dal.webp"
+    final normalized = key.replaceFirst('product_images', 'supplied/product');
+    return '$base/$normalized';
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+
+    // Prefer explicit imageUrl from API; fall back to constructing from image_key.
+    final imageUrl = product.imageUrl ?? _imageUrlFromKey(product.imageKey);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.x3),
@@ -543,9 +592,9 @@ class _ProductCard extends ConsumerWidget {
           children: <Widget>[
             ClipRRect(
               borderRadius: BorderRadius.circular(AppRadius.thumbnail),
-              child: product.imageUrl != null
+              child: imageUrl != null
                   ? CachedNetworkImage(
-                      imageUrl: product.imageUrl!,
+                      imageUrl: imageUrl,
                       width: 72,
                       height: 72,
                       fit: BoxFit.cover,
@@ -597,6 +646,19 @@ class _ProductCard extends ConsumerWidget {
                       ),
                     ],
                   ),
+                  const SizedBox(height: AppSpacing.x2),
+                  // Stock / availability
+                  if (product.stockQuantity > 0)
+                    AppStatusPill(
+                      label:
+                          '${product.availableQuantity} available of ${product.stockQuantity}',
+                      tone: AppStatusTone.success,
+                    )
+                  else
+                    AppStatusPill(
+                      label: l10n.productUnavailable,
+                      tone: AppStatusTone.neutral,
+                    ),
                   const SizedBox(height: AppSpacing.x2),
                   Row(
                     children: <Widget>[
