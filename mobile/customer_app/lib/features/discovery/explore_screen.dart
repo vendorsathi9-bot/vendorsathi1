@@ -695,6 +695,7 @@ class _ProductCard extends ConsumerWidget {
   void _showDetails(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     announceLabel(ref, product.name);
+    final imageUrl = product.imageUrl ?? _imageUrlFromKey(product.imageKey);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -705,11 +706,11 @@ class _ProductCard extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              if (product.imageUrl != null)
+              if (imageUrl != null)
                 ClipRRect(
                   borderRadius: BorderRadius.circular(AppRadius.card),
                   child: CachedNetworkImage(
-                    imageUrl: product.imageUrl!,
+                    imageUrl: imageUrl,
                     height: 180,
                     width: double.infinity,
                     fit: BoxFit.cover,
