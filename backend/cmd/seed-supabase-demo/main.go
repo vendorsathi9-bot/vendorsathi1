@@ -557,35 +557,44 @@ type productSeed struct {
 	ImageFile                             string
 }
 
+// demoProductSeeds is the authoritative demo catalogue mapping. A product
+// with an owner-supplied photograph in product_images/ must reference that
+// asset; only the three demo products with no supplied photograph keep a
+// generated placeholder. Keeping this mapping here prevents reseeding from
+// silently replacing real photographs with generated graphics again.
+func demoProductSeeds() []productSeed {
+	return []productSeed{
+		{ID: detUUID("p-tomato"), VendorEmail: "vendor.online@vendorsaathi.test", Category: "vegetables", Name: "Fresh Tomatoes", Desc: "Farm fresh tomatoes, 1 kg pack.", Price: "40.00", Stock: 120, Available: true, ImageFile: "product-tomato.webp"},
+		{ID: detUUID("p-onion"), VendorEmail: "vendor.online@vendorsaathi.test", Category: "vegetables", Name: "Onions", Desc: "Clean red onions, 1 kg.", Price: "35.00", Stock: 80, Available: true, ImageFile: "product-onion.webp"},
+		{ID: detUUID("p-banana"), VendorEmail: "vendor.delivery@vendorsaathi.test", Category: "fruits", Name: "Banana Bunch", Desc: "Ripe bananas, 1 dozen.", Price: "60.00", Stock: 50, Available: true, ImageFile: "product-banana.webp"},
+		{ID: detUUID("p-apple"), VendorEmail: "vendor.delivery@vendorsaathi.test", Category: "fruits", Name: "Kashmiri Apples", Desc: "Crisp apples, 1 kg.", Price: "180.00", Stock: 30, Available: true, ImageFile: "product-apple.webp"},
+		{ID: detUUID("p-rice"), VendorEmail: "vendor.both@vendorsaathi.test", Category: "grains", Name: "Sona Masoori Rice", Desc: "Premium rice, 5 kg bag.", Price: "320.00", Stock: 40, Available: true, ImageFile: "product-rice.webp"},
+		{ID: detUUID("p-atta"), VendorEmail: "vendor.both@vendorsaathi.test", Category: "grains", Name: "Whole Wheat Atta", Desc: "Stone-ground atta, 5 kg.", Price: "260.00", Stock: 25, Available: true, ImageFile: "product-wheat-flour.webp"},
+		{ID: detUUID("p-milk"), VendorEmail: "vendor.pickup@vendorsaathi.test", Category: "dairy", Name: "Toned Milk", Desc: "Fresh toned milk, 1 litre.", Price: "54.00", Stock: 60, Available: true, ImageFile: "product-milk.webp"},
+		{ID: detUUID("p-curd"), VendorEmail: "vendor.pickup@vendorsaathi.test", Category: "dairy", Name: "Curd Cup", Desc: "Thick curd, 500 g.", Price: "45.00", Stock: 35, Available: true, ImageFile: "product-curd.webp"},
+		{ID: detUUID("p-biscuits"), VendorEmail: "vendor.orders@vendorsaathi.test", Category: "snacks", Name: "Butter Biscuits", Desc: "Crunchy family pack biscuits.", Price: "30.00", Stock: 100, Available: true, ImageFile: "product-biscuits.webp"},
+		{ID: detUUID("p-chips"), VendorEmail: "vendor.orders@vendorsaathi.test", Category: "snacks", Name: "Masala Chips", Desc: "Spicy potato chips, 200 g.", Price: "20.00", Stock: 90, Available: true, ImageFile: "product-namkeen.webp"},
+		{ID: detUUID("p-soap"), VendorEmail: "vendor.orders@vendorsaathi.test", Category: "essentials", Name: "Bath Soap Pack", Desc: "Gentle bath soap, pack of 4.", Price: "120.00", Stock: 70, Available: true, ImageFile: "product-soap.webp"},
+		{ID: detUUID("p-detergent"), VendorEmail: "vendor.orders@vendorsaathi.test", Category: "essentials", Name: "Detergent Powder", Desc: "Laundry detergent, 1 kg.", Price: "95.00", Stock: 55, Available: true, ImageFile: "product-detergent.webp"},
+		// low stock: no owner-supplied eggs or oil photograph exists
+		{ID: detUUID("p-eggs"), VendorEmail: "vendor.lowstock@vendorsaathi.test", Category: "dairy", Name: "Farm Eggs", Desc: "Egg tray, 12 pcs.", Price: "78.00", Stock: 3, Available: true, ImageFile: "generated/eggs.webp"},
+		{ID: detUUID("p-oil"), VendorEmail: "vendor.lowstock@vendorsaathi.test", Category: "grains", Name: "Sunflower Oil", Desc: "Cooking oil, 1 litre.", Price: "145.00", Stock: 2, Available: true, ImageFile: "generated/oil.webp"},
+		// unavailable: no owner-supplied bread photograph exists
+		{ID: detUUID("p-mango"), VendorEmail: "vendor.unavailable@vendorsaathi.test", Category: "fruits", Name: "Alphonso Mango", Desc: "Seasonal mangoes, 1 kg.", Price: "250.00", Stock: 0, Available: false, ImageFile: "product-mango.webp"},
+		{ID: detUUID("p-bread"), VendorEmail: "vendor.unavailable@vendorsaathi.test", Category: "snacks", Name: "Brown Bread", Desc: "Whole wheat bread loaf.", Price: "50.00", Stock: 0, Available: false, ImageFile: "generated/bread.webp"},
+		// extra for more coverage
+		{ID: detUUID("p-carrot"), VendorEmail: "vendor.online@vendorsaathi.test", Category: "vegetables", Name: "Carrots", Desc: "Fresh carrots, 500 g.", Price: "28.00", Stock: 45, Available: true, ImageFile: "product-carrot.webp"},
+		{ID: detUUID("p-dal"), VendorEmail: "vendor.both@vendorsaathi.test", Category: "grains", Name: "Toor Dal", Desc: "Protein-rich dal, 1 kg.", Price: "160.00", Stock: 35, Available: true, ImageFile: "product-toor-dal.webp"},
+	}
+}
+
 func (r *runner) ensureProducts(ctx context.Context, vendorIDs map[string]string, catIDs map[string]string, catImageKeys map[string]string) (map[string]string, error) {
 	// ensure local generated images exist
 	genDir := filepath.Join("product_images", "generated")
 	if err := os.MkdirAll(genDir, 0o755); err != nil {
 		return nil, err
 	}
-	seeds := []productSeed{
-		{ID: detUUID("p-tomato"), VendorEmail: "vendor.online@vendorsaathi.test", Category: "vegetables", Name: "Fresh Tomatoes", Desc: "Farm fresh tomatoes, 1 kg pack.", Price: "40.00", Stock: 120, Available: true, ImageFile: "generated/tomatoes.webp"},
-		{ID: detUUID("p-onion"), VendorEmail: "vendor.online@vendorsaathi.test", Category: "vegetables", Name: "Onions", Desc: "Clean red onions, 1 kg.", Price: "35.00", Stock: 80, Available: true, ImageFile: "generated/onions.webp"},
-		{ID: detUUID("p-banana"), VendorEmail: "vendor.delivery@vendorsaathi.test", Category: "fruits", Name: "Banana Bunch", Desc: "Ripe bananas, 1 dozen.", Price: "60.00", Stock: 50, Available: true, ImageFile: "generated/bananas.webp"},
-		{ID: detUUID("p-apple"), VendorEmail: "vendor.delivery@vendorsaathi.test", Category: "fruits", Name: "Kashmiri Apples", Desc: "Crisp apples, 1 kg.", Price: "180.00", Stock: 30, Available: true, ImageFile: "generated/apples.webp"},
-		{ID: detUUID("p-rice"), VendorEmail: "vendor.both@vendorsaathi.test", Category: "grains", Name: "Sona Masoori Rice", Desc: "Premium rice, 5 kg bag.", Price: "320.00", Stock: 40, Available: true, ImageFile: "generated/rice.webp"},
-		{ID: detUUID("p-atta"), VendorEmail: "vendor.both@vendorsaathi.test", Category: "grains", Name: "Whole Wheat Atta", Desc: "Stone-ground atta, 5 kg.", Price: "260.00", Stock: 25, Available: true, ImageFile: "generated/atta.webp"},
-		{ID: detUUID("p-milk"), VendorEmail: "vendor.pickup@vendorsaathi.test", Category: "dairy", Name: "Toned Milk", Desc: "Fresh toned milk, 1 litre.", Price: "54.00", Stock: 60, Available: true, ImageFile: "generated/milk.webp"},
-		{ID: detUUID("p-curd"), VendorEmail: "vendor.pickup@vendorsaathi.test", Category: "dairy", Name: "Curd Cup", Desc: "Thick curd, 500 g.", Price: "45.00", Stock: 35, Available: true, ImageFile: "generated/curd.webp"},
-		{ID: detUUID("p-biscuits"), VendorEmail: "vendor.orders@vendorsaathi.test", Category: "snacks", Name: "Butter Biscuits", Desc: "Crunchy family pack biscuits.", Price: "30.00", Stock: 100, Available: true, ImageFile: "generated/biscuits.webp"},
-		{ID: detUUID("p-chips"), VendorEmail: "vendor.orders@vendorsaathi.test", Category: "snacks", Name: "Masala Chips", Desc: "Spicy potato chips, 200 g.", Price: "20.00", Stock: 90, Available: true, ImageFile: "generated/chips.webp"},
-		{ID: detUUID("p-soap"), VendorEmail: "vendor.orders@vendorsaathi.test", Category: "essentials", Name: "Bath Soap Pack", Desc: "Gentle bath soap, pack of 4.", Price: "120.00", Stock: 70, Available: true, ImageFile: "generated/soap.webp"},
-		{ID: detUUID("p-detergent"), VendorEmail: "vendor.orders@vendorsaathi.test", Category: "essentials", Name: "Detergent Powder", Desc: "Laundry detergent, 1 kg.", Price: "95.00", Stock: 55, Available: true, ImageFile: "generated/detergent.webp"},
-		// low stock
-		{ID: detUUID("p-eggs"), VendorEmail: "vendor.lowstock@vendorsaathi.test", Category: "dairy", Name: "Farm Eggs", Desc: "Egg tray, 12 pcs.", Price: "78.00", Stock: 3, Available: true, ImageFile: "generated/eggs.webp"},
-		{ID: detUUID("p-oil"), VendorEmail: "vendor.lowstock@vendorsaathi.test", Category: "grains", Name: "Sunflower Oil", Desc: "Cooking oil, 1 litre.", Price: "145.00", Stock: 2, Available: true, ImageFile: "generated/oil.webp"},
-		// unavailable
-		{ID: detUUID("p-mango"), VendorEmail: "vendor.unavailable@vendorsaathi.test", Category: "fruits", Name: "Alphonso Mango", Desc: "Seasonal mangoes, 1 kg.", Price: "250.00", Stock: 0, Available: false, ImageFile: "generated/mango.webp"},
-		{ID: detUUID("p-bread"), VendorEmail: "vendor.unavailable@vendorsaathi.test", Category: "snacks", Name: "Brown Bread", Desc: "Whole wheat bread loaf.", Price: "50.00", Stock: 0, Available: false, ImageFile: "generated/bread.webp"},
-		// extra for more coverage
-		{ID: detUUID("p-carrot"), VendorEmail: "vendor.online@vendorsaathi.test", Category: "vegetables", Name: "Carrots", Desc: "Fresh carrots, 500 g.", Price: "28.00", Stock: 45, Available: true, ImageFile: "generated/carrots.webp"},
-		{ID: detUUID("p-dal"), VendorEmail: "vendor.both@vendorsaathi.test", Category: "grains", Name: "Toor Dal", Desc: "Protein-rich dal, 1 kg.", Price: "160.00", Stock: 35, Available: true, ImageFile: "generated/dal.webp"},
-	}
+	seeds := demoProductSeeds()
 	ids := map[string]string{}
 	for _, p := range seeds {
 		vendorID := vendorIDs[p.VendorEmail]
