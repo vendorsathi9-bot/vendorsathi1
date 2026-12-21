@@ -65,6 +65,14 @@ class _CustomerHomeScreenState extends ConsumerState<CustomerHomeScreen> {
         );
   }
 
+  String _nearbyViewMode = 'list';
+
+  void _setNearbyViewMode(String mode) {
+    setState(() {
+      _nearbyViewMode = mode;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -157,8 +165,8 @@ class _CustomerHomeScreenState extends ConsumerState<CustomerHomeScreen> {
       const SizedBox(height: AppSpacing.x2),
       switch (categories) {
         AsyncData(:final value) when value.isEmpty => const SizedBox.shrink(),
-        AsyncData(:final value) => SizedBox(
-          height: 92,
+        AsyncData(:final value) => ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 128),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: value.length,
@@ -286,6 +294,29 @@ class _CustomerHomeScreenState extends ConsumerState<CustomerHomeScreen> {
         onAction: widget.onOpenSearch,
       ),
       const SizedBox(height: AppSpacing.x2),
+    // View mode toggle
+    Row(
+      children: <Widget>[
+        FilterChip(
+          label: Text(l10n.listView),
+          selected: _nearbyViewMode == 'list',
+          onSelected: (selected) {
+            _setNearbyViewMode(selected ? 'list' : 'map');
+          },
+          labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.x2),
+        ),
+        FilterChip(
+          label: Text(l10n.mapView),
+          selected: _nearbyViewMode == 'map',
+          onSelected: (selected) {
+            _setNearbyViewMode(selected ? 'map' : 'list');
+          },
+          labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.x2),
+        ),
+      ],
+    ),
+    const SizedBox(height: AppSpacing.x3),
+    // Content: list view
       for (final vendor in visible) ...<Widget>[
         _VendorTile(vendor: vendor),
         const SizedBox(height: AppSpacing.x3),

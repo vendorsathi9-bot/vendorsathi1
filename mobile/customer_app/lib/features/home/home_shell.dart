@@ -7,6 +7,7 @@ import 'package:customer_app/features/discovery/explore_screen.dart';
 import 'package:customer_app/features/home/customer_home_screen.dart';
 import 'package:customer_app/features/orders/orders_screen.dart';
 import 'package:customer_app/features/settings/settings_screen.dart';
+import 'package:customer_app/features/voice_search/voice_search_controller.dart';
 import 'package:customer_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,9 +21,18 @@ class HomeShell extends ConsumerStatefulWidget {
 
 class _HomeShellState extends ConsumerState<HomeShell> {
   int _index = 0;
+  String? _voiceQuery;
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<String?>(voiceSearchQueryProvider, (previous, next) {
+      if (next == null || next == previous) return;
+      setState(() {
+        _voiceQuery = next;
+        _index = 1;
+      });
+    });
+
     final l10n = AppLocalizations.of(context)!;
     final cartCount = ref
         .watch(localCartControllerProvider)
@@ -40,7 +50,15 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         Icons.search_outlined,
         Icons.search,
         l10n.exploreTab,
-        const ExploreScreen(),
+        ExploreScreen(
+          key: ValueKey<String?>(_voiceQuery),
+          initialQuery: _voiceQuery,
+          onQueryConsumed: () {
+            if (_voiceQuery != null) {
+              setState(() => _voiceQuery = null);
+            }
+          },
+        ),
       ),
       _Tab(
         Icons.receipt_long_outlined,
@@ -59,27 +77,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          children: <Widget>[
-            if (_index == 0) ...<Widget>[
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: CustomerColors.primaryDeep,
-                  borderRadius: BorderRadius.circular(AppRadius.thumbnail),
-                ),
-                child: const Icon(
-                  Icons.storefront,
-                  size: 20,
-                  color: CustomerColors.white,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.x2),
-            ],
-            Flexible(child: Text(_index == 0 ? l10n.appName : current.label)),
-          ],
-        ),
+        // Home owns its own branded header; other tabs keep a concise title.
+        title: _index == 0 ? const SizedBox.shrink() : Text(current.label),
         actions: <Widget>[
           AppIconAction(
             icon: Icons.shopping_cart_outlined,

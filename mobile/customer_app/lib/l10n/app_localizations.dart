@@ -1402,6 +1402,174 @@ abstract class AppLocalizations {
   /// **'Search products or vendors'**
   String get homeSearchPlaceholder;
 
+  /// No description provided for @homeBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh finds near you'**
+  String get homeBannerTitle;
+
+  /// No description provided for @homeBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover local shops and everyday essentials near your delivery address.'**
+  String get homeBannerBody;
+
+  /// No description provided for @homePopularTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular products'**
+  String get homePopularTitle;
+
+  /// No description provided for @voiceSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice search'**
+  String get voiceSearchTitle;
+
+  /// No description provided for @voiceSearchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find shops and products by speaking'**
+  String get voiceSearchSubtitle;
+
+  /// No description provided for @voiceSearchMicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start voice search'**
+  String get voiceSearchMicLabel;
+
+  /// No description provided for @voiceSearchStopLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop listening'**
+  String get voiceSearchStopLabel;
+
+  /// No description provided for @voiceSearchTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type instead'**
+  String get voiceSearchTypeLabel;
+
+  /// No description provided for @voiceSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what you want to find'**
+  String get voiceSearchHint;
+
+  /// No description provided for @voiceSearchSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get voiceSearchSearchLabel;
+
+  /// No description provided for @voiceSearchReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get voiceSearchReady;
+
+  /// No description provided for @voiceSearchListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get voiceSearchListening;
+
+  /// No description provided for @voiceSearchProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing'**
+  String get voiceSearchProcessing;
+
+  /// No description provided for @voiceSearchSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking'**
+  String get voiceSearchSpeaking;
+
+  /// No description provided for @voiceSearchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get voiceSearchError;
+
+  /// No description provided for @voiceSearchUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get voiceSearchUnavailable;
+
+  /// No description provided for @voiceSearchCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get voiceSearchCancel;
+
+  /// No description provided for @voiceSearchTranscriptLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognised text'**
+  String get voiceSearchTranscriptLabel;
+
+  /// No description provided for @voiceSearchPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission is needed for voice search. You can still type your search.'**
+  String get voiceSearchPermissionDenied;
+
+  /// No description provided for @voiceSearchNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice search is available in English and Kannada. Type your search instead.'**
+  String get voiceSearchNotSupported;
+
+  /// No description provided for @voiceSearchDeviceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition is not available on this device. Type your search instead.'**
+  String get voiceSearchDeviceUnavailable;
+
+  /// No description provided for @voiceSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice search could not be completed. Try again or type your search.'**
+  String get voiceSearchFailed;
+
+  /// No description provided for @voiceSearchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Say a product or shop name'**
+  String get voiceSearchPrompt;
+
+  /// No description provided for @listView.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get listView;
+
+  /// No description provided for @mapView.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapView;
+
+  /// No description provided for @mapViewPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Map view is available. Tap a vendor card for details.'**
+  String get mapViewPlaceholder;
+
+  /// No description provided for @distanceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance unknown'**
+  String get distanceUnknown;
+
+  /// No description provided for @coordinatesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates unavailable'**
+  String get coordinatesUnavailable;
+
   /// No description provided for @cartActionLabel.
   ///
   /// In en, this message translates to:

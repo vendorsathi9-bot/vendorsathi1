@@ -13,7 +13,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ExploreScreen extends ConsumerStatefulWidget {
-  const ExploreScreen({super.key});
+  const ExploreScreen({super.key, this.initialQuery, this.onQueryConsumed});
+
+  /// Query supplied by Customer Home voice search. The Search tab remains the
+  /// single owner of the real discovery request.
+  final String? initialQuery;
+  final VoidCallback? onQueryConsumed;
 
   @override
   ConsumerState<ExploreScreen> createState() => _ExploreScreenState();
@@ -34,9 +39,13 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
       if (!_tabController.indexIsChanging) _onSearch();
     });
     _searchController.addListener(() => setState(() {}));
+    if (widget.initialQuery != null && widget.initialQuery!.isNotEmpty) {
+      _searchController.text = widget.initialQuery!;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await ref.read(customerProfileControllerProvider.notifier).loadAddress();
       if (mounted) _onSearch();
+      if (mounted) widget.onQueryConsumed?.call();
     });
   }
 

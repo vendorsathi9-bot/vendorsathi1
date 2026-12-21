@@ -104,7 +104,8 @@ class AppSectionHeader extends StatelessWidget {
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+            child: Text(title, style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(color: CustomerColors.charcoal)),
           ),
         ),
         if (actionLabel != null && onAction != null)
