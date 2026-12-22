@@ -38,7 +38,7 @@ function ProtectedAdminRoute() {
   if (isLoading) return <FullPageLoading />;
 
   if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
+    return <Navigate to="/admin/login" replace state={{ from: location.pathname + location.search }} />;
   }
 
   if (!isSuperAdmin) {
@@ -51,7 +51,7 @@ function ProtectedAdminRoute() {
 function PublicOnlyRoute() {
   const { isLoading, user, isSuperAdmin } = useAuth();
   if (isLoading) return <FullPageLoading />;
-  if (user && isSuperAdmin) return <Navigate to="/" replace />;
+  if (user && isSuperAdmin) return <Navigate to="/admin" replace />;
   if (user && !isSuperAdmin) return <ForbiddenPage />;
   return <Outlet />;
 }
@@ -84,7 +84,7 @@ export function AppRouter() {
   return (
     <Routes>
       <Route element={<PublicOnlyRoute />}>
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="login" element={<LoginPage />} />
       </Route>
 
       <Route element={<ProtectedAdminRoute />}>
@@ -111,7 +111,7 @@ export function AppRouter() {
         </Route>
       </Route>
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<Navigate to="/admin" replace />} />
     </Routes>
   );
 }

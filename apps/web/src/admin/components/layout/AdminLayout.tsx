@@ -1,3 +1,4 @@
+import { BrandLogo } from './BrandLogo';
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
@@ -15,18 +16,18 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { to: '/', labelKey: 'nav.overview', implemented: true, end: true },
-  { to: '/customers', labelKey: 'nav.customers', implemented: true },
-  { to: '/vendors', labelKey: 'nav.vendors', implemented: true },
-  { to: '/agents', labelKey: 'nav.agents', implemented: true },
-  { to: '/products', labelKey: 'nav.products', implemented: true },
-  { to: '/categories', labelKey: 'nav.categories', implemented: true },
-  { to: '/orders', labelKey: 'nav.orders', implemented: true },
-  { to: '/deliveries', labelKey: 'nav.deliveries', implemented: true },
-  { to: '/reviews', labelKey: 'nav.reviews', implemented: true },
-  { to: '/finance', labelKey: 'nav.finance', implemented: true },
-  { to: '/audit', labelKey: 'nav.audit', implemented: true },
-  { to: '/settings', labelKey: 'nav.settings', implemented: true },
+  { to: '/admin', labelKey: 'nav.overview', implemented: true, end: true },
+  { to: '/admin/customers', labelKey: 'nav.customers', implemented: true },
+  { to: '/admin/vendors', labelKey: 'nav.vendors', implemented: true },
+  { to: '/admin/agents', labelKey: 'nav.agents', implemented: true },
+  { to: '/admin/products', labelKey: 'nav.products', implemented: true },
+  { to: '/admin/categories', labelKey: 'nav.categories', implemented: true },
+  { to: '/admin/orders', labelKey: 'nav.orders', implemented: true },
+  { to: '/admin/deliveries', labelKey: 'nav.deliveries', implemented: true },
+  { to: '/admin/reviews', labelKey: 'nav.reviews', implemented: true },
+  { to: '/admin/finance', labelKey: 'nav.finance', implemented: true },
+  { to: '/admin/audit', labelKey: 'nav.audit', implemented: true },
+  { to: '/admin/settings', labelKey: 'nav.settings', implemented: true },
 ];
 
 function pageTitle(pathname: string): TranslationKey {
@@ -112,7 +113,7 @@ export function AdminLayout() {
       <div className="lg:flex">
         <aside className="hidden w-72 shrink-0 border-r border-brand-border bg-brand-white lg:fixed lg:inset-y-0 lg:flex lg:flex-col">
           <div className="border-b border-brand-border px-6 py-6">
-            <p className="text-lg font-semibold text-brand-espresso">{t('app.brand')}</p>
+            <BrandLogo />
             <p className="mt-1 text-sm text-brand-brown">{t('app.admin')}</p>
           </div>
           {nav}
@@ -129,7 +130,7 @@ export function AdminLayout() {
             <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-brand-border bg-brand-white shadow-lift">
               <div className="flex items-center justify-between border-b border-brand-border px-6 py-5">
                 <div>
-                  <p className="text-lg font-semibold text-brand-espresso">{t('app.brand')}</p>
+                  <BrandLogo />
                   <p className="text-sm text-brand-brown">{t('app.admin')}</p>
                 </div>
                 <button
@@ -157,6 +158,7 @@ export function AdminLayout() {
                 >
                   Menu
                 </button>
+                <BrandLogo className="h-9 w-9" />
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-brown">
                     {t('app.admin')}

@@ -1,3 +1,4 @@
+import { BrandLogo } from '../../components/layout/BrandLogo';
 import { useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -22,7 +23,7 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   const from = (location.state as { from?: string } | null)?.from;
-  const returnTo = typeof from === 'string' && from.startsWith('/') ? from : '/';
+  const returnTo = typeof from === 'string' && from.startsWith('/') ? from : '/admin';
 
   const validate = () => {
     const nextErrors: { email?: string; password?: string } = {};
@@ -69,7 +70,7 @@ export function LoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-brand-cream px-4 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-brown">{t('app.brand')}</p>
+          <BrandLogo className="mx-auto h-16 w-16" />
           <h1 className="mt-3 text-3xl font-semibold text-brand-espresso">{t('auth.title')}</h1>
           <p className="mt-3 text-sm leading-6 text-brand-brown">{t('auth.subtitle')}</p>
         </div>
