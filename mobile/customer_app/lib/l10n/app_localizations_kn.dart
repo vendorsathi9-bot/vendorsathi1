@@ -680,6 +680,97 @@ class AppLocalizationsKn extends AppLocalizations {
   String get homeSearchPlaceholder => 'ಉತ್ಪನ್ನಗಳು ಅಥವಾ ಮಾರಾಟಗಾರರನ್ನು ಹುಡುಕಿ';
 
   @override
+  String get homeBannerTitle => 'ಹತ್ತಿರದ ಹೊಸ ವಸ್ತುಗಳು';
+
+  @override
+  String get homeBannerBody =>
+      'ನಿಮ್ಮ ವಿತರಣಾ ವಿಳಾಸದ ಬಳಿ ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು ಮತ್ತು ದಿನನಿತ್ಯದ ವಸ್ತುಗಳನ್ನು ಕಂಡುಕೊಳ್ಳಿ.';
+
+  @override
+  String get homePopularTitle => 'ಜನಪ್ರಿಯ ಉತ್ಪನ್ನಗಳು';
+
+  @override
+  String get voiceSearchTitle => 'ಧ್ವನಿ ಹುಡುಕಾಟ';
+
+  @override
+  String get voiceSearchSubtitle =>
+      'ಮಾತನಾಡಿ ಅಂಗಡಿಗಳು ಮತ್ತು ಉತ್ಪನ್ನಗಳನ್ನು ಹುಡುಕಿ';
+
+  @override
+  String get voiceSearchMicLabel => 'ಧ್ವನಿ ಹುಡುಕಾಟ ಪ್ರಾರಂಭಿಸಿ';
+
+  @override
+  String get voiceSearchStopLabel => 'ಆಲಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ';
+
+  @override
+  String get voiceSearchTypeLabel => 'ಬದಲಿಗೆ ಟೈಪ್ ಮಾಡಿ';
+
+  @override
+  String get voiceSearchHint => 'ನೀವು ಹುಡುಕಲು ಬಯಸುದನ್ನು ಟೈಪ್ ಮಾಡಿ';
+
+  @override
+  String get voiceSearchSearchLabel => 'ಹುಡುಕಿ';
+
+  @override
+  String get voiceSearchReady => 'ಸಿದ್ಧ';
+
+  @override
+  String get voiceSearchListening => 'ಆಲಿಸುತ್ತಿದೆ';
+
+  @override
+  String get voiceSearchProcessing => 'ಸಂಸ್ಕರಿಸುತ್ತಿದೆ';
+
+  @override
+  String get voiceSearchSpeaking => 'ಮಾತನಾಡುತ್ತಿದೆ';
+
+  @override
+  String get voiceSearchError => 'ದೋಷ';
+
+  @override
+  String get voiceSearchUnavailable => 'ಲಭ್ಯವಿಲ್ಲ';
+
+  @override
+  String get voiceSearchCancel => 'ರದ್ದುಮಾಡಿ';
+
+  @override
+  String get voiceSearchTranscriptLabel => 'ಗುರುತಿಸಿದ ಪಠ್ಯ';
+
+  @override
+  String get voiceSearchPermissionDenied =>
+      'ಧ್ವನಿ ಹುಡುಕಾಟಕ್ಕೆ ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ಬೇಕು. ನೀವು ಟೈಪ್ ಮಾಡಿ ಹುಡುಕಬಹುದು.';
+
+  @override
+  String get voiceSearchNotSupported =>
+      'ಧ್ವನಿ ಹುಡುಕಾಟ ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ಲಭ್ಯವಿದೆ. ಬದಲಿಗೆ ಟೈಪ್ ಮಾಡಿ.';
+
+  @override
+  String get voiceSearchDeviceUnavailable =>
+      'ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ. ಟೈಪ್ ಮಾಡಿ ಹುಡುಕಿ.';
+
+  @override
+  String get voiceSearchFailed =>
+      'ಧ್ವನಿ ಹುಡುಕಾಟ ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.';
+
+  @override
+  String get voiceSearchPrompt => 'ಉತ್ಪನ್ನ ಅಥವಾ ಅಂಗಡಿಯ ಹೆಸರು ಹೇಳಿ';
+
+  @override
+  String get listView => 'List';
+
+  @override
+  String get mapView => 'Map';
+
+  @override
+  String get mapViewPlaceholder =>
+      'Map view is available. Tap a vendor card for details.';
+
+  @override
+  String get distanceUnknown => 'Distance unknown';
+
+  @override
+  String get coordinatesUnavailable => 'Coordinates unavailable';
+
+  @override
   String get cartActionLabel => 'ಕಾರ್ಟ್';
 
   @override

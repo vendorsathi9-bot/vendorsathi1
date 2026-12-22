@@ -1,0 +1,20 @@
+{
+  "name": "vendorsaathi-branding-scripts",
+  "version": "1.0.0",
+  "description": "Scripts for VendorSaathi branding asset management",
+  "main": "index.js",
+  "scripts": {
+    "upload-logos": "node upload_logos_to_supabase.js",
+    "generate-icons": "node generate_android_launcher_icons.js",
+    "install-deps": "npm install @supabase/supabase-js sharp mime-types dotenv"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "sharp": "^0.33.0",
+    "mime-types": "^2.1.35",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

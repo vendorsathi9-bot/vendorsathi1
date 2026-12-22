@@ -1,0 +1,20 @@
+{
+  "framework": "vite",
+  "functions": {
+    "api/*": {
+      "node": "@vercel/node"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "http://127.0.0.1:8080/api/$1"
+    }
+  ],
+  "routes": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -682,6 +682,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSearchPlaceholder => 'Search products or vendors';
 
   @override
+  String get homeBannerTitle => 'Fresh finds near you';
+
+  @override
+  String get homeBannerBody =>
+      'Discover local shops and everyday essentials near your delivery address.';
+
+  @override
+  String get homePopularTitle => 'Popular products';
+
+  @override
+  String get voiceSearchTitle => 'Voice search';
+
+  @override
+  String get voiceSearchSubtitle => 'Find shops and products by speaking';
+
+  @override
+  String get voiceSearchMicLabel => 'Start voice search';
+
+  @override
+  String get voiceSearchStopLabel => 'Stop listening';
+
+  @override
+  String get voiceSearchTypeLabel => 'Type instead';
+
+  @override
+  String get voiceSearchHint => 'Type what you want to find';
+
+  @override
+  String get voiceSearchSearchLabel => 'Search';
+
+  @override
+  String get voiceSearchReady => 'Ready';
+
+  @override
+  String get voiceSearchListening => 'Listening';
+
+  @override
+  String get voiceSearchProcessing => 'Processing';
+
+  @override
+  String get voiceSearchSpeaking => 'Speaking';
+
+  @override
+  String get voiceSearchError => 'Error';
+
+  @override
+  String get voiceSearchUnavailable => 'Unavailable';
+
+  @override
+  String get voiceSearchCancel => 'Cancel';
+
+  @override
+  String get voiceSearchTranscriptLabel => 'Recognised text';
+
+  @override
+  String get voiceSearchPermissionDenied =>
+      'Microphone permission is needed for voice search. You can still type your search.';
+
+  @override
+  String get voiceSearchNotSupported =>
+      'Voice search is available in English and Kannada. Type your search instead.';
+
+  @override
+  String get voiceSearchDeviceUnavailable =>
+      'Speech recognition is not available on this device. Type your search instead.';
+
+  @override
+  String get voiceSearchFailed =>
+      'Voice search could not be completed. Try again or type your search.';
+
+  @override
+  String get voiceSearchPrompt => 'Say a product or shop name';
+
+  @override
+  String get listView => 'List';
+
+  @override
+  String get mapView => 'Map';
+
+  @override
+  String get mapViewPlaceholder =>
+      'Map view is available. Tap a vendor card for details.';
+
+  @override
+  String get distanceUnknown => 'Distance unknown';
+
+  @override
+  String get coordinatesUnavailable => 'Coordinates unavailable';
+
+  @override
   String get cartActionLabel => 'Cart';
 
   @override

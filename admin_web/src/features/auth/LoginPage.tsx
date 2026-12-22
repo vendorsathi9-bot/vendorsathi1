@@ -69,6 +69,14 @@ export function LoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-brand-cream px-4 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
+          <img
+            src="/assets/branding/weblogo.webp"
+            alt="VendorSaathi logo"
+            className="h-12 w-auto mb-4"
+            style={{ width: 48, height: 48 }}
+            loading="lazy"
+            aria-label="VendorSaathi"
+          />
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-brown">{t('app.brand')}</p>
           <h1 className="mt-3 text-3xl font-semibold text-brand-espresso">{t('auth.title')}</h1>
           <p className="mt-3 text-sm leading-6 text-brand-brown">{t('auth.subtitle')}</p>

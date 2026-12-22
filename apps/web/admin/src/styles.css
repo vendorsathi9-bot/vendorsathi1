@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-brand-cream font-sans text-brand-espresso antialiased;
+    min-width: 320px;
+  }
+
+  ::selection {
+    @apply bg-brand-yellow/40 text-brand-espresso;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-espresso ring-offset-2 ring-offset-brand-cream;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply rounded-3xl border border-brand-border bg-brand-white shadow-card;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

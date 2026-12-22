@@ -112,8 +112,18 @@ export function AdminLayout() {
       <div className="lg:flex">
         <aside className="hidden w-72 shrink-0 border-r border-brand-border bg-brand-white lg:fixed lg:inset-y-0 lg:flex lg:flex-col">
           <div className="border-b border-brand-border px-6 py-6">
-            <p className="text-lg font-semibold text-brand-espresso">{t('app.brand')}</p>
-            <p className="mt-1 text-sm text-brand-brown">{t('app.admin')}</p>
+            <div className="flex items-center gap-3">
+              <img
+                src="/assets/branding/weblogo.webp"
+                alt="VendorSaathi logo"
+                className="h-8 w-auto"
+                style={{ width: 32, height: 32 }}
+                loading="lazy"
+                aria-label="VendorSaathi"
+              />
+              <p className="text-lg font-semibold text-brand-espresso">{t('app.brand')}</p>
+              <p className="mt-1 text-sm text-brand-brown">{t('app.admin')}</p>
+            </div>
           </div>
           {nav}
         </aside>
@@ -128,7 +138,15 @@ export function AdminLayout() {
             />
             <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-brand-border bg-brand-white shadow-lift">
               <div className="flex items-center justify-between border-b border-brand-border px-6 py-5">
-                <div>
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/assets/branding/weblogo.webp"
+                    alt="VendorSaathi logo"
+                    className="h-6 w-auto"
+                    style={{ width: 24, height: 24 }}
+                    loading="lazy"
+                    aria-label="VendorSaathi"
+                  />
                   <p className="text-lg font-semibold text-brand-espresso">{t('app.brand')}</p>
                   <p className="text-sm text-brand-brown">{t('app.admin')}</p>
                 </div>

@@ -18,6 +18,7 @@ dependencies:
   shared_preferences: ^2.5.6
   cached_network_image: ^3.4.1
   permission_handler: ^11.3.1
+  google_sign_in: ^6.2.1
   speech_to_text: ^7.0.0
   flutter_tts: ^4.2.0
   flutter_svg: ^2.0.10+1
@@ -32,4 +33,5 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
+    - assets/images/custlogo.webp
     - assets/images/vendor_saathi_logo.svg

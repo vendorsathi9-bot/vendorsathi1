@@ -678,6 +678,96 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeSearchPlaceholder => 'उत्पाद या विक्रेता खोजें';
 
   @override
+  String get homeBannerTitle => 'आपके पास की ताज़ा चीज़ें';
+
+  @override
+  String get homeBannerBody =>
+      'अपने डिलीवरी पते के पास की स्थानीय दुकानें और रोज़मर्रा की चीज़ें देखें।';
+
+  @override
+  String get homePopularTitle => 'लोकप्रिय उत्पाद';
+
+  @override
+  String get voiceSearchTitle => 'आवाज़ से खोजें';
+
+  @override
+  String get voiceSearchSubtitle => 'बोलकर दुकानें और उत्पाद खोजें';
+
+  @override
+  String get voiceSearchMicLabel => 'आवाज़ से खोज शुरू करें';
+
+  @override
+  String get voiceSearchStopLabel => 'सुनना बंद करें';
+
+  @override
+  String get voiceSearchTypeLabel => 'इसके बजाय टाइप करें';
+
+  @override
+  String get voiceSearchHint => 'जो आप खोजना चाहें वह टाइप करें';
+
+  @override
+  String get voiceSearchSearchLabel => 'खोजें';
+
+  @override
+  String get voiceSearchReady => 'तैयार';
+
+  @override
+  String get voiceSearchListening => 'सुन रहा है';
+
+  @override
+  String get voiceSearchProcessing => 'प्रक्रिया हो रही है';
+
+  @override
+  String get voiceSearchSpeaking => 'बोल रहा है';
+
+  @override
+  String get voiceSearchError => 'त्रुटि';
+
+  @override
+  String get voiceSearchUnavailable => 'उपलब्ध नहीं';
+
+  @override
+  String get voiceSearchCancel => 'रद्द करें';
+
+  @override
+  String get voiceSearchTranscriptLabel => 'पहचाना गया पाठ';
+
+  @override
+  String get voiceSearchPermissionDenied =>
+      'आवाज़ से खोज के लिए माइक्रोफ़ोन अनुमति चाहिए। आप टाइप करके भी खोज सकते हैं।';
+
+  @override
+  String get voiceSearchNotSupported =>
+      'आवाज़ से खोज अंग्रेज़ी और कन्नड़ में उपलब्ध है। आप टाइप करके खोजें।';
+
+  @override
+  String get voiceSearchDeviceUnavailable =>
+      'इस डिवाइस पर वाक् पहचान उपलब्ध नहीं है। टाइप करके खोजें।';
+
+  @override
+  String get voiceSearchFailed =>
+      'आवाज़ से खोज पूरी नहीं हो सकी। फिर प्रयास करें या टाइप करें।';
+
+  @override
+  String get voiceSearchPrompt => 'उत्पाद या दुकान का नाम बोलें';
+
+  @override
+  String get listView => 'सूची';
+
+  @override
+  String get mapView => 'नक्शा';
+
+  @override
+  String get mapViewPlaceholder =>
+      'नक्शा दृश्य उपलब्ध है। विक्रेता कार्ड पर टैप करके विवरण देखें।';
+
+  @override
+  String get distanceUnknown => 'दूरी ज्ञात नहीं';
+
+  @override
+  String get coordinatesUnavailable => 'निर्देशांक उपलब्ध नहीं';
+
+  @override
   String get cartActionLabel => 'कार्ट';
 
   @override

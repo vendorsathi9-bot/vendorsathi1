@@ -200,14 +200,11 @@ class _BrandMark extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: SvgPicture.asset(
-          'assets/images/vendor_saathi_logo.svg',
+        child: Image.asset(
+          'assets/images/custlogo.webp',
           width: 28,
           height: 28,
-          colorFilter: const ColorFilter.mode(
-            CustomerColors.charcoal,
-            BlendMode.srcIn,
-          ),
+          fit: BoxFit.contain,
         ),
       ),
     );
