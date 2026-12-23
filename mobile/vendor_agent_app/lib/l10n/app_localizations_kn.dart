@@ -1233,4 +1233,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get fulfilmentPickup => 'ಪಿಕಪ್';
+
+  @override
+  String get operationsSection => 'ಕಾರ್ಯಾಚರಣೆಗಳು';
 }

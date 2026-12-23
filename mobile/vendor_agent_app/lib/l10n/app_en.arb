@@ -386,5 +386,6 @@
   "noAgentApplication": "You have not applied to be a delivery partner yet.",
   "viewApplication": "View application",
   "fulfilmentDelivery": "Delivery",
-  "fulfilmentPickup": "Pickup"
+  "fulfilmentPickup": "Pickup",
+  "operationsSection": "Operations"
 }

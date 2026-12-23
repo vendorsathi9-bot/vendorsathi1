@@ -386,5 +386,6 @@
   "noAgentApplication": "आपने अभी तक डिलीवरी पार्टनर के लिए आवेदन नहीं किया है।",
   "viewApplication": "आवेदन देखें",
   "fulfilmentDelivery": "डिलीवरी",
-  "fulfilmentPickup": "पिकअप"
+  "fulfilmentPickup": "पिकअप",
+  "operationsSection": "संचालन"
 }

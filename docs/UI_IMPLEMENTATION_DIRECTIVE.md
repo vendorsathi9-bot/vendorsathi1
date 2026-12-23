@@ -162,7 +162,7 @@ Notifications only from supported backend records. Account includes profile, lan
 
 ### Role gate and navigation
 
-Resolve role from authenticated server/session data. Do not render role-specific data before resolution. Vendor navigation: Dashboard, Orders, Products, Udhaar, More.
+Resolve role from authenticated server/session data. Do not render role-specific data before resolution. Vendor navigation: Dashboard, Orders, Products, More, Profile. Udhaar is accessed from More (Reports/Customers/Udhaar) and from the dashboard summary link; Profile opens the existing profile/settings screen directly.
 
 ### Vendor dashboard
 

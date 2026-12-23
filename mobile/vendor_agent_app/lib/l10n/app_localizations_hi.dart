@@ -1230,4 +1230,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fulfilmentPickup => 'पिकअप';
+
+  @override
+  String get operationsSection => 'संचालन';
 }

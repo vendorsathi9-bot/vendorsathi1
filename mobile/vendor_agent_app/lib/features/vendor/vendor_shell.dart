@@ -9,6 +9,7 @@ import 'package:vendor_agent_app/features/shared/role_shell.dart';
 import 'package:vendor_agent_app/features/udhaar/udhaar_screen.dart';
 import 'package:vendor_agent_app/features/vendor/vendor_dashboard_screen.dart';
 import 'package:vendor_agent_app/features/vendor/vendor_more_screen.dart';
+import 'package:vendor_agent_app/features/vendor_operations/vendor_profile_settings_screen.dart';
 import 'package:vendor_agent_app/l10n/app_localizations.dart';
 
 class VendorShell extends ConsumerStatefulWidget {
@@ -46,7 +47,16 @@ class _VendorShellState extends ConsumerState<VendorShell> {
           VendorDashboardScreen(
             onOpenOrders: () => _select(1),
             onOpenProducts: () => _select(2),
-            onOpenUdhaar: () => _select(3),
+            onOpenUdhaar: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => Scaffold(
+                  appBar: AppBar(
+                    title: Text(AppLocalizations.of(context)!.customersTab),
+                  ),
+                  body: const SafeArea(child: UdhaarScreen()),
+                ),
+              ),
+            ),
           ),
           selectedIcon: Icons.dashboard,
         ),
@@ -63,12 +73,17 @@ class _VendorShellState extends ConsumerState<VendorShell> {
           selectedIcon: Icons.inventory_2,
         ),
         RoleTab(
-          Icons.account_balance_wallet_outlined,
-          l10n.udhaarTab,
-          const UdhaarScreen(),
-          selectedIcon: Icons.account_balance_wallet,
+          Icons.more_horiz,
+          l10n.moreTab,
+          const VendorMoreScreen(),
+          selectedIcon: Icons.more_horiz,
         ),
-        RoleTab(Icons.more_horiz, l10n.moreTab, const VendorMoreScreen()),
+        RoleTab(
+          Icons.person_outline,
+          l10n.profileTab,
+          const VendorProfileSettingsScreen(),
+          selectedIcon: Icons.person,
+        ),
       ],
     );
   }

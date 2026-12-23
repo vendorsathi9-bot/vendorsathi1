@@ -138,15 +138,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(VendorShell), findsOneWidget);
 
-    await tester.tap(find.text('More'));
+    await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('Profile & settings'),
+      find.byKey(const Key('vendor-app-settings-link')),
       300,
       scrollable: find.byType(Scrollable).last,
     );
     await tester.pump();
-    await tester.tap(find.text('Profile & settings'));
+    await tester.tap(find.byKey(const Key('vendor-app-settings-link')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('settings-language-kn')));
     await tester.pump();

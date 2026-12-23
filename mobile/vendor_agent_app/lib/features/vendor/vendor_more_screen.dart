@@ -8,10 +8,8 @@ import 'package:vendor_agent_app/features/onboarding/vendor_application_screen.d
 import 'package:vendor_agent_app/features/orders/vendor_cash_handovers_screen.dart';
 import 'package:vendor_agent_app/features/reports/vendor_reports_screen.dart';
 import 'package:vendor_agent_app/features/reviews/vendor_reviews_screen.dart';
-import 'package:vendor_agent_app/features/settings/settings_screen.dart';
 import 'package:vendor_agent_app/features/udhaar/udhaar_screen.dart';
 import 'package:vendor_agent_app/features/vendor_operations/vendor_operating_status_screen.dart';
-import 'package:vendor_agent_app/features/vendor_operations/vendor_profile_settings_screen.dart';
 import 'package:vendor_agent_app/features/weather/vendor_weather_screen.dart';
 import 'package:vendor_agent_app/l10n/app_localizations.dart';
 
@@ -29,38 +27,17 @@ class VendorMoreScreen extends ConsumerWidget {
         AppSpacing.x8,
       ),
       children: <Widget>[
-        AppSectionHeader(title: l10n.businessProfile),
+        AppSectionHeader(title: l10n.operationsSection),
         const SizedBox(height: AppSpacing.x2),
         _MoreGroup(
           items: <_MoreItem>[
-            _MoreItem(
-              icon: Icons.storefront_outlined,
-              title: l10n.businessProfile,
-              onTap: () => _open(
-                context,
-                ref,
-                l10n.businessProfile,
-                const VendorProfileSettingsScreen(),
-                wrap: false,
-              ),
-            ),
-            _MoreItem(
-              icon: Icons.power_settings_new_outlined,
-              title: l10n.businessAvailability,
-              onTap: () => _open(
-                context,
-                ref,
-                l10n.businessAvailability,
-                const VendorOperatingStatusScreen(),
-              ),
-            ),
             _MoreItem(
               icon: Icons.delivery_dining_outlined,
               title: l10n.deliveryPickupSettings,
               onTap: () => _open(
                 context,
                 ref,
-                l10n.businessAvailability,
+                l10n.deliveryPickupSettings,
                 const VendorOperatingStatusScreen(),
               ),
             ),
@@ -143,16 +120,6 @@ class VendorMoreScreen extends ConsumerWidget {
                 l10n.vendorVoiceAssistantTitle,
                 const VoiceAssistantScreen(),
                 wrap: false,
-              ),
-            ),
-            _MoreItem(
-              icon: Icons.settings_outlined,
-              title: l10n.profileSettingsTab,
-              onTap: () => _open(
-                context,
-                ref,
-                l10n.profileSettingsTab,
-                const SettingsScreen(),
               ),
             ),
           ],

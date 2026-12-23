@@ -386,5 +386,6 @@
   "noAgentApplication": "ನೀವು ಇನ್ನೂ ವಿತರಣಾ ಪಾಲುದಾರರಾಗಲು ಅರ್ಜಿ ಸಲ್ಲಿಸಿಲ್ಲ.",
   "viewApplication": "ಅರ್ಜಿ ವೀಕ್ಷಿಸಿ",
   "fulfilmentDelivery": "ವಿತರಣೆ",
-  "fulfilmentPickup": "ಪಿಕಪ್"
+  "fulfilmentPickup": "ಪಿಕಪ್",
+  "operationsSection": "ಕಾರ್ಯಾಚರಣೆಗಳು"
 }

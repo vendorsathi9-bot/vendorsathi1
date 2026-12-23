@@ -377,7 +377,10 @@ class _OverviewGrid extends StatelessWidget {
         if (snapshot.hasError) {
           return _InlineError(onRetry: onRetry);
         }
-        final summary = snapshot.data ?? const <String, dynamic>{};
+        final data = snapshot.data ?? const <String, dynamic>{};
+        final summary = data['summary'] is Map<String, dynamic>
+            ? data['summary'] as Map<String, dynamic>
+            : data;
         String money(Object? paise) =>
             '₹${((paise as num? ?? 0).toInt() / 100).toStringAsFixed(2)}';
         final items = <(String, String, IconData)>[

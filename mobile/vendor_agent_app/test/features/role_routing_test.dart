@@ -117,8 +117,8 @@ void main() {
         'Dashboard',
         'Orders',
         'Products',
-        'Udhaar',
         'More',
+        'Profile',
       ]);
     },
   );

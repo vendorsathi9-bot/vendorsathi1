@@ -2427,6 +2427,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pickup'**
   String get fulfilmentPickup;
+
+  /// No description provided for @operationsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Operations'**
+  String get operationsSection;
 }
 
 class _AppLocalizationsDelegate
