@@ -27,13 +27,13 @@ const siteOrigin = readHttpUrl(import.meta.env.VITE_SITE_URL).replace(/\/$/, '')
 
 // Customer App (mobile) — verified from mobile/build/app/outputs/flutter-apk/app-release.apk
 // (package com.example.vendorsaathi_mobile, versionName 1.0.1, versionCode 2).
-const customerAppVersion = '1.0.1';
-const customerApkSize = '163.7 MB';
+const customerAppVersion = '1.0.0';
+const customerApkSize = '61.9 MB';
 
 // Vendor App (vendor_mobile) — verified from vendor_mobile/build/app/outputs/flutter-apk/app-release.apk
 // (package com.vendorsaathi.vendor, versionName 1.0.0, versionCode 1).
 const vendorAppVersion = '1.0.0';
-const vendorApkSize = '162.3 MB';
+const vendorApkSize = '62.7 MB';
 
 export const siteConfig = {
   /**
